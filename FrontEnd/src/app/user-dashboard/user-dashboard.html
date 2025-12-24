@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Admin Dashboard</h2>
+  <button class="btn btn-outline-danger" (click)="logout()">
+    Logout
+  </button>
+</div>
+
+
+<div class="container mt-4">
+  <h2>User Dashboard</h2>
+
+  <!-- Create Deal Form -->
+  <div class="card mb-4">
+    <div class="card-header">Create New Deal</div>
+    <div class="card-body">
+      <form [formGroup]="dealForm" (ngSubmit)="createDeal()">
+        <input type="text" placeholder="Summary" formControlName="summary" class="form-control mb-2">
+        <input type="text" placeholder="Deal Type" formControlName="dealType" class="form-control mb-2">
+        <input type="text" placeholder="Sector" formControlName="sector" class="form-control mb-2">
+        <textarea placeholder="Notes" formControlName="notes" class="form-control mb-2"></textarea>
+
+        <!-- Stage Dropdown -->
+        <select class="form-select mb-2" formControlName="stage">
+          <option value="PROSPECT">Prospect</option>
+          <option value="UNDER_EVALUATION">Under Evaluation</option>
+          <option value="TERM_SHEET_SUBMITTED">Term Sheet Submitted</option>
+          <option value="CLOSED">Closed</option>
+          <option value="LOST">Lost</option>
+        </select>
+
+        <button class="btn btn-primary">Create Deal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pipeline List -->
+  <h3>Pipeline Deals</h3>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Summary</th>
+        <th>Deal Type</th>
+        <th>Sector</th>
+        <th>Stage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let deal of deals">
+        <td>{{ deal.summary }}</td>
+        <td>{{ deal.dealType }}</td>
+        <td>{{ deal.sector }}</td>
+       
+      </tr>
+    </tbody>
+  </table>
+</div>

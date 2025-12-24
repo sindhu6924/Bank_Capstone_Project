@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Admin Dashboard</h2>
+  <button class="btn btn-outline-danger" (click)="logout()">
+    Logout
+  </button>
+</div>
+
+
+<div class="container mt-5">
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+
+  <div class="card mb-4">
+    <div class="card-header bg-danger text-white">
+      Create New User
+    </div>
+    <div class="card-body">
+      <form [formGroup]="userForm" (ngSubmit)="createUser()">
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <input type="text" class="form-control" placeholder="Username" formControlName="username">
+          </div>
+          <div class="col-md-3">
+            <input type="email" class="form-control" placeholder="Email" formControlName="email">
+          </div>
+          <div class="col-md-3">
+            <input type="password" class="form-control" placeholder="Password" formControlName="password">
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" formControlName="role">
+              <option value="USER">User</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
+          <div class="col-md-1 d-flex align-items-center">
+            <input type="checkbox" class="form-check-input" formControlName="active">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-2">Create User</button>
+      </form>
+    </div>
+  </div>
+
+ 
+  <table class="table table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Active</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.active ? 'Yes' : 'No' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+ <table class="table table-bordered mt-4">
+  <thead class="table-dark">
+    <tr>
+      <th>Client Name</th>
+      <th>Deal Type</th>
+      <th>Sector</th>
+      <th>Stage</th>
+      <th>Summary</th>
+      <th>Created By</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let deal of deals">
+      <td>{{ deal.clientName || '-' }}</td>
+      <td>{{ deal.dealType }}</td>
+      <td>{{ deal.sector }}</td>
+       <td>
+        <select
+          class="form-select"
+          [(ngModel)]="deal.currentStage"
+          (change)="changeStage(deal, deal.currentStage)"
+          name="stage{{deal.id}}"
+        >
+          <option value="PROSPECT">PROSPECT</option>
+          <option value="UNDER_EVALUATION">UNDER_EVALUATION</option>
+          <option value="TERM_SHEET_SUBMITTED">TERM_SHEET_SUBMITTED</option>
+          <option value="CLOSED">CLOSED</option>
+          <option value="LOST">LOST</option>
+        </select>
+      </td>
+
+      <td>{{ deal.summary }}</td>
+      <td>{{ deal.createdBy }}</td>
+      <td>
+        <button class="btn btn-danger btn-sm" (click)="deleteDeal(deal.id)">
+          Delete
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<hr />
+<router-outlet></router-outlet>
